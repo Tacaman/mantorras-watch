@@ -7,7 +7,7 @@
     "publish-files": "node scripts/publish.mjs"
   },
   "devDependencies": {
-    "@zeppos/zeus-cli": "1.10.3",
+    "@zeppos/zpm": "3.5.0",
     "jszip": "^3.10.1",
     "sharp": "^0.34.0"
   }

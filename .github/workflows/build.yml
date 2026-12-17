@@ -19,19 +19,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run prepare-assets
-      # Zepp 10.8.5 and later only install packages built in preview mode, so this runs
-      # the preview command just long enough for it to build the package.
-      - name: Build in preview mode
-        run: |
-          npx zeus preview --local --target round > preview.log 2>&1 &
-          for i in $(seq 1 60); do
-            grep -q "zpkd1://" preview.log && break
-            ls dist/*.zip >/dev/null 2>&1 && sleep 2 && break
-            sleep 2
-          done
-          cat preview.log
-          ls -l dist
-          npm run publish-files
+      # Zepp 10.8.5 and later only install packages built in preview mode.
+      - run: npx zpm preview --target round --jsc bin --prune --compress --no-ip
+      - run: npm run publish-files
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
