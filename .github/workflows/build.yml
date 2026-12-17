@@ -26,3 +26,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "v$GITHUB_RUN_NUMBER" release/mantorras-round.zip --target "$GITHUB_SHA" --title "Version $GITHUB_RUN_NUMBER" --notes "See the README for how to install this on the watch."
+      # Keep the newest build at one fixed address, so the same install code
+      # (install/mantorras-qr.png) always installs the latest version.
+      - name: Save the build for installing by link
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git checkout -- app.json
+          git fetch origin main
+          git checkout -B main origin/main
+          cp release/mantorras-round.zip install/mantorras.zip
+          git add install/mantorras.zip
+          git commit -m "Install package for version $GITHUB_RUN_NUMBER"
+          git push origin main

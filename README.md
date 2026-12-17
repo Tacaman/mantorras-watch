@@ -1,11 +1,13 @@
 # Mantorras watch app
 
-A round Amazfit Active 2 (Zepp OS) app that shows one picture, full screen.
+A round Amazfit Active 2 (Zepp OS) app that shows your photos full screen. Tap the screen
+to see the next photo.
 
-## Change the picture
+## Change the photos
 
-Replace the picture in the [photo](photo) folder with one JPG or PNG. A couple of minutes
-later, a new version appears under [Releases](../../releases).
+Put up to 20 JPG or PNG photos in the [photo](photo) folder (on the phone: open the folder,
+then **Add file → Upload files**). They are shown in name order. A couple of minutes later,
+a new version is built and the install code below installs it.
 
 ## Install on the watch
 
@@ -15,11 +17,13 @@ The Zepp app can only download the file while this repository is public.
 2. In the Zepp app, open **Developer Mode → + → Scan** and scan the code below.
 3. When the app is on the watch, make the repository private again.
 
-<img src="install/mantorras-v7-qr.png" width="300" alt="Install code for version 7">
+<img src="install/mantorras-qr.png" width="300" alt="Install code for the newest version">
 
-This code installs version 7. For a newer version, put its package in `install/` and make a
-code for that file's address, starting with `zpkd1://raw.githubusercontent.com/`.
-Builds are marked to expire after two days, so install a fresh one.
+This code always installs the newest build: every build saves its package as
+`install/mantorras.zip`, at
+`zpkd1://raw.githubusercontent.com/Tacaman/mantorras-watch/main/install/mantorras.zip`.
+Builds are marked to expire after two days, so install a fresh one. To get a fresh build
+without changing anything, open **Actions → Build → Run workflow**.
 
 What did not work: sharing the file from the phone, and private GitHub links with a
 temporary key. Packages also have to be built in preview mode (see the build workflow).

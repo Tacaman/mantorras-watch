@@ -2,3 +2,4 @@ node_modules/
 dist/
 release/
 assets/
+page/photos.js
