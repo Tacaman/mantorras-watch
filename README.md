@@ -17,7 +17,5 @@ public for the Zepp app to download the build, so the photo will be public too.
 2. Save the code for your watch below to your phone.
 3. Open **Profile → your watch → Developer Mode → Scan** and choose the saved image, or scan it from another screen.
 
-If the round watch has more than one code, try the next one if the first does not install.
-
 <!-- install:start -->
 <!-- install:end -->
