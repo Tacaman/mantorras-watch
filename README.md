@@ -18,4 +18,19 @@ public for the Zepp app to download the build, so the photo will be public too.
 3. Open **Profile → your watch → Developer Mode → Scan** and choose the saved image, or scan it from another screen.
 
 <!-- install:start -->
+
+**Version 3**
+
+### Round Active 2
+
+<img src="install/mantorras-round-v3.png" width="300" alt="Install code, Round Active 2">
+
+Device numbers: 8913153, 8913159, 10092801, 10092803, 10092807
+
+### Square Active 2
+
+<img src="install/mantorras-square-v3.png" width="300" alt="Install code, Square Active 2">
+
+Device numbers: 10223873, 10223875
+
 <!-- install:end -->
