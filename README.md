@@ -1,36 +1,31 @@
 # Mantorras watch app
 
-An Amazfit Active 2 (Zepp OS) app that shows one picture, full screen.
+A round Amazfit Active 2 (Zepp OS) app that shows one picture, full screen.
 
 ## Change the picture
 
-1. Open the [photo](photo) folder.
-2. Tap **Add file → Upload files**, pick one JPG or PNG and commit.
-3. Wait a couple of minutes for the **Build** action. New install codes then appear below.
+Replace the picture in the [photo](photo) folder with one JPG or PNG. A couple of minutes
+later, a new version appears under [Releases](../../releases).
 
-Keep only one photo in the folder besides `placeholder.png`. This repository has to be
-public for the Zepp app to download the build, so the photo will be public too.
+## Install on the watch from an Android phone
 
-## Install on the watch
+The repository is private, so the phone hands the file to the Zepp app itself.
 
-1. In the Zepp app, open **Profile → Settings → About** and tap the Zepp icon seven times to turn on Developer Mode.
-2. Save the code for your watch below to your phone.
-3. Open **Profile → your watch → Developer Mode → Scan** and choose the saved image, or scan it from another screen.
+Once, in Termux:
 
-<!-- install:start -->
+```
+pkg update -y && pkg install -y python && termux-setup-storage
+```
 
-**Version 4**
+For every version:
 
-### Round Active 2
+1. Download `mantorras-round.zip` from the latest release to the phone's Downloads folder, replacing the old one.
+2. In Termux, run this and leave it open:
 
-<img src="install/mantorras-round-v4.png" width="300" alt="Install code, Round Active 2">
+   ```
+   mkdir -p ~/w && cp ~/storage/downloads/mantorras-round.zip ~/w/ && python -m http.server 8080 --bind 127.0.0.1 -d ~/w
+   ```
 
-Device numbers: 8913153, 8913159, 10092801, 10092803, 10092807
+3. In the Zepp app's Developer Mode, scan the code below. It is the same for every version.
 
-### Square Active 2
-
-<img src="install/mantorras-square-v4.png" width="300" alt="Install code, Square Active 2">
-
-Device numbers: 10223873, 10223875
-
-<!-- install:end -->
+<img src="install/mantorras-round-qr.png" width="300" alt="Install code">

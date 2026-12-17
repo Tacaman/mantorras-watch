@@ -1,9 +1,9 @@
-// Turns the photo in photo/ into the images each watch screen needs.
+// Turns the photo in photo/ into the images the round Active 2 needs.
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 
-const SCREENS = { round: [466, 466], square: [390, 450] };
+const SCREENS = { round: [466, 466] };
 const PLACEHOLDER = "placeholder.png";
 
 const photos = fs

@@ -53,26 +53,6 @@
         }
       ],
       "designWidth": 466
-    },
-    "square": {
-      "module": {
-        "page": {
-          "pages": [
-            "page/index"
-          ]
-        }
-      },
-      "platforms": [
-        {
-          "name": "active2-square",
-          "deviceSource": 10223873
-        },
-        {
-          "name": "active2-square",
-          "deviceSource": 10223875
-        }
-      ],
-      "designWidth": 390
     }
   },
   "i18n": {
