@@ -1,0 +1,84 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 1094417,
+    "appName": "Mantorras",
+    "appType": "app",
+    "version": {
+      "code": 1,
+      "name": "1.0.1"
+    },
+    "icon": "icon.png",
+    "vender": "tacaman",
+    "description": "Shows one picture"
+  },
+  "permissions": [],
+  "runtime": {
+    "apiVersion": {
+      "compatible": "3.0",
+      "target": "3.0",
+      "minVersion": "3.0"
+    }
+  },
+  "debug": false,
+  "targets": {
+    "round": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index"
+          ]
+        }
+      },
+      "platforms": [
+        {
+          "name": "active2",
+          "deviceSource": 8913153
+        },
+        {
+          "name": "active2",
+          "deviceSource": 8913159
+        },
+        {
+          "name": "active2",
+          "deviceSource": 10092801
+        },
+        {
+          "name": "active2",
+          "deviceSource": 10092803
+        },
+        {
+          "name": "active2",
+          "deviceSource": 10092807
+        }
+      ],
+      "designWidth": 466
+    },
+    "square": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index"
+          ]
+        }
+      },
+      "platforms": [
+        {
+          "name": "active2-square",
+          "deviceSource": 10223873
+        },
+        {
+          "name": "active2-square",
+          "deviceSource": 10223875
+        }
+      ],
+      "designWidth": 390
+    }
+  },
+  "i18n": {
+    "en-US": {
+      "appName": "Mantorras"
+    }
+  },
+  "defaultLanguage": "en-US"
+}

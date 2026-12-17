@@ -1,0 +1,36 @@
+// Turns the photo in photo/ into the images each watch screen needs.
+import fs from "node:fs";
+import path from "node:path";
+import sharp from "sharp";
+
+const SCREENS = { round: [466, 466], square: [390, 450] };
+const PLACEHOLDER = "placeholder.png";
+
+const photos = fs
+  .readdirSync("photo")
+  .filter((f) => /\.(jpe?g|png|webp|avif|gif|tiff?)$/i.test(f) && f !== PLACEHOLDER);
+if (photos.length > 1) {
+  throw new Error(`Keep only one photo in photo/ (found: ${photos.join(", ")})`);
+}
+const source = path.join("photo", photos[0] ?? PLACEHOLDER);
+console.log(`Using ${source}`);
+
+const fit = (w, h) =>
+  sharp(source).rotate().resize(w, h, { fit: "cover", position: "attention" }).flatten({ background: "#000" });
+
+for (const [target, [w, h]] of Object.entries(SCREENS)) {
+  const dir = `assets/${target}`;
+  fs.mkdirSync(dir, { recursive: true });
+  await fit(w, h).png().toFile(`${dir}/picture.png`);
+
+  const size = 248;
+  const mask = Buffer.from(`<svg width="${size}" height="${size}"><circle cx="124" cy="124" r="124"/></svg>`);
+  const square = await fit(size, size).png().toBuffer();
+  await sharp(square).ensureAlpha().composite([{ input: mask, blend: "dest-in" }]).png().toFile(`${dir}/icon.png`);
+}
+
+// Each build gets a higher version, so the watch accepts it as an update.
+const build = Number(process.env.GITHUB_RUN_NUMBER ?? 1);
+const app = JSON.parse(fs.readFileSync("app.json", "utf8"));
+app.app.version = { code: build, name: `1.0.${build}` };
+fs.writeFileSync("app.json", JSON.stringify(app, null, 2) + "\n");

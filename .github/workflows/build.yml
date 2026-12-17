@@ -1,0 +1,35 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["README.md", "install/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: build
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run prepare-assets
+      - run: npx zeus build
+      - run: npm run publish-files
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v$GITHUB_RUN_NUMBER" release/*.zip --target "$GITHUB_SHA" --title "Version $GITHUB_RUN_NUMBER" --notes "Install codes are in the README."
+      - name: Update the install codes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A README.md install
+          git commit -m "Install codes for version $GITHUB_RUN_NUMBER"
+          git pull --rebase origin main
+          git push origin HEAD:main
